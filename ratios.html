@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>نسبت‌های طلا و سکه</title>
+<style>
+    body { font-family: Tahoma, sans-serif; direction: rtl; text-align: center; margin-top: 50px; }
+    h1 { margin-bottom: 20px; }
+    .ratio { font-size: 20px; margin: 10px 0; }
+</style>
+</head>
+<body>
+
+<h1>نسبت‌های لحظه‌ای</h1>
+<div class="ratio" id="emami_tala">امامی به طلا: </div>
+<div class="ratio" id="emami_nim">امامی به نیم: </div>
+<div class="ratio" id="emami_rob">امامی به ربع: </div>
+<div class="ratio" id="nim_tala">نیم به طلا: </div>
+<div class="ratio" id="rob_tala">ربع به طلا: </div>
+<div class="ratio" id="diff_percent">اختلاف طلای داخلی با بدون حباب (%): </div>
+
+<script>
+// داده‌های نمونه (بعداً میشه با fetch از TGJU جایگزین کرد)
+let prices = {
+    emami: 5500000,
+    nim: 2750000,
+    rob: 1375000,
+    tala: 5500000,
+    tala_no_bubble: 5000000
+};
+
+function updateRatios() {
+    document.getElementById('emami_tala').innerText = "امامی به طلا: " + (prices.emami / prices.tala).toFixed(4);
+    document.getElementById('emami_nim').innerText = "امامی به نیم: " + (prices.emami / prices.nim).toFixed(4);
+    document.getElementById('emami_rob').innerText = "امامی به ربع: " + (prices.emami / prices.rob).toFixed(4);
+    document.getElementById('nim_tala').innerText = "نیم به طلا: " + (prices.nim / prices.tala).toFixed(4);
+    document.getElementById('rob_tala').innerText = "ربع به طلا: " + (prices.rob / prices.tala).toFixed(4);
+    document.getElementById('diff_percent').innerText = "اختلاف طلای داخلی با بدون حباب (%): " + (((prices.tala - prices.tala_no_bubble) / prices.tala) * 100).toFixed(2) + "%";
+}
+
+// بروزرسانی هر ثانیه
+setInterval(updateRatios, 1000);
+updateRatios();
+</script>
+
+</body>
+</html>
